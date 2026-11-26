@@ -1,0 +1,251 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --text-muted: #5c6570;
+  --border: #dfe3e7;
+  --accent: #2f5d8a;
+  --accent-soft: #e8f0f7;
+  --focus-ring: #2f5d8a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121417;
+    --surface: #1b1f24;
+    --text: #e7e9eb;
+    --text-muted: #a3abb3;
+    --border: #30363d;
+    --accent: #7fb0e0;
+    --accent-soft: #1d2a38;
+    --focus-ring: #7fb0e0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue",
+    Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.site-header {
+  padding-top: 2.25rem;
+  padding-bottom: 1rem;
+}
+
+.site-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+
+.search-panel {
+  margin: 1.25rem 0 0.75rem;
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.clear-button {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  background: var(--accent-soft);
+}
+
+.results-meta {
+  margin: 0.55rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.results {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0 2rem;
+}
+
+.entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.9rem 1rem;
+}
+
+.entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.entry-id {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.entry-term {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.entry-term .arrow {
+  margin: 0 0.3rem;
+}
+
+.field {
+  margin: 0.35rem 0 0;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.1rem;
+}
+
+.field-value {
+  margin: 0;
+}
+
+.field-value.en {
+  font-weight: 600;
+}
+
+.field-value.zh {
+  color: var(--text);
+}
+
+.no-results {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 0.65rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  margin: 0.75rem 0 2rem;
+}
+
+.no-results-title {
+  margin: 0 0 0.35rem;
+  font-weight: 650;
+}
+
+.no-results-body {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+}
+
+.no-results .clear-button {
+  display: inline-block;
+}
+
+.site-footer {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding-top: 1.5rem;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .entry-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .entry-term {
+    text-align: left;
+  }
+}

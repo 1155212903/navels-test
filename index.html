@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NV Atlas — Test Sample Explorer</title>
+  <meta name="description" content="Browse and search a 500-entry test sample from the NV Atlas corpus.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>NV Atlas — Test Sample Explorer</h1>
+    <p class="lede">
+      This is a 500-entry test sample drawn from the NV Atlas corpus. Each entry pairs an
+      English sentence with its Chinese translation and records a key nominal term and its
+      corresponding Chinese verb.
+    </p>
+  </header>
+
+  <main>
+    <section class="search-panel" aria-label="Search the corpus">
+      <label class="search-label" for="search-input">Search English or Chinese text</label>
+      <div class="search-row">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="e.g. destruction, 烧毁, question…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="clear-button" class="clear-button" hidden>Clear</button>
+      </div>
+      <p id="results-meta" class="results-meta" aria-live="polite"></p>
+    </section>
+
+    <section id="results" class="results" aria-label="Corpus entries"></section>
+
+    <div id="no-results" class="no-results" role="status" hidden>
+      <p class="no-results-title">No matching entries</p>
+      <p class="no-results-body">
+        Nothing matches “<span id="no-results-query"></span>”. Try a different English or
+        Chinese term.
+      </p>
+      <button type="button" id="no-results-clear" class="clear-button">Clear search</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Test sample data from the
+      <a href="https://nvatlas.tra.cuhk.edu.hk/" rel="noopener">NV Atlas project</a>.
+    </p>
+  </footer>
+
+  <script src="data/corpus.js" charset="utf-8"></script>
+  <script src="app.js"></script>
+</body>
+</html>
